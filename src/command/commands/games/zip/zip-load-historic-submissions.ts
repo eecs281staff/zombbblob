@@ -50,7 +50,8 @@ export const command: Command = {
 
 				if (parsedData !== null && parsedData.game_number <= getTodaysZipNumber()) {
 					try {
-						if (!ZipGameDatabase.getInstance().isSubmissionRemoved(message.id) &&
+						if (!ZipGameDatabase.getInstance().hasSubmission(message.id) &&
+							!ZipGameDatabase.getInstance().isSubmissionRemoved(message.id) &&
 							!ZipGameDatabase.getInstance().isDenyListed(message.author.id)) {
 							ZipGameDatabase.getInstance().addSubmission(parsedData);
 							if (shouldReact) {

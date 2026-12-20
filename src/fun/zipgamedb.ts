@@ -137,6 +137,15 @@ export class ZipGameDatabase {
                     .get(startOfWeekZipNumber, getTodaysZipNumber()) as AverageStatsResponse;
     }
 
+    public hasSubmission(messageID: Snowflake): boolean {
+        return this.db
+                    .prepare(
+                        "SELECT 1 FROM results " +
+                        "WHERE message_id = ?"
+                    )
+                    .get(messageID) !== undefined;
+    }
+
     public isSubmissionRemoved(messageID: Snowflake): boolean {
         return this.db
                     .prepare(
