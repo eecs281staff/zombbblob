@@ -159,5 +159,9 @@ export async function zipMessageCreateHandler(
 export function zipMessageDeleteHandler(
     message: OmitPartialGroupDMChannel<Message<boolean> | PartialMessage>
 ): void {
+    if (message.channelId !== Channels.oldtimers) {
+        return;
+    }
+
     ZipGameDatabase.getInstance().removeSubmission(message.id);
 }
